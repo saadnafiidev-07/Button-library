@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Danger Outline Button | Status & Feedback</title>
+    <!-- Button styles and page layout -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Standalone preview page: open it in any browser, no build step needed -->
+    <main class="page">
+        <!-- Navigation back to the gallery -->
+        <a class="back" href="../../index.html">&larr; All buttons</a>
+        <!-- Button name and category -->
+        <h1>Danger Outline</h1>
+        <p class="cat">Status & Feedback</p>
+        <!-- Live preview: enabled and disabled -->
+        <div class="stage"><button type="button" class="btn btn--crimson btn--outline">Remove</button><button
+                type="button" class="btn btn--crimson btn--outline" disabled>Disabled</button></div>
+        <!-- Every interaction state, forced with helper classes -->
+        <h2>States</h2>
+        <div class="states">
+            <!-- Default state -->
+            <div class="state"><button type="button"
+                    class="btn btn--crimson btn--outline">Remove</button><span>Default</span></div>
+            <!-- Hover state (forced with .is-hover) -->
+            <div class="state"><button type="button"
+                    class="btn btn--crimson btn--outline is-hover">Remove</button><span>Hover</span></div>
+            <!-- Active state (forced with .is-active) -->
+            <div class="state"><button type="button"
+                    class="btn btn--crimson btn--outline is-active">Remove</button><span>Active</span></div>
+            <!-- Focus state (forced with .is-focus) -->
+            <div class="state"><button type="button"
+                    class="btn btn--crimson btn--outline is-focus">Remove</button><span>Focus</span></div>
+            <!-- Disabled state -->
+            <div class="state"><button type="button" class="btn btn--crimson btn--outline"
+                    disabled>Disabled</button><span>Disabled</span></div>
+        </div>
+        <!-- Usage, classes and color tokens -->
+        <h2>Details</h2>
+        <dl>
+            <dt>Use for</dt>
+            <dd class="t">Lower-emphasis destructive action.</dd>
+            <dt>Classes</dt>
+            <dd class="w">btn btn--crimson btn--outline</dd>
+            <dt>Background</dt>
+            <dd><i style="background:#DC143C"></i>#DC143C</dd>
+            <dt>Hover BG</dt>
+            <dd><i style="background:#B91031"></i>#B91031</dd>
+            <dt>Active BG</dt>
+            <dd><i style="background:#960D28"></i>#960D28</dd>
+        </dl>
+        <!-- Copy-ready snippet -->
+        <h2>Code</h2>
+        <div class="code"><button class="copy" type="button">Copy</button>
+            <pre><code>&lt;!-- 1. Link the stylesheet in &lt;head&gt; --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;!-- 2. Add the button where you need it --&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn btn--crimson btn--outline&quot;&gt;Remove&lt;/button&gt;</code></pre>
+        </div>
+        <!-- Download this button as a ZIP -->
+        <div class="actions"><a class="btn btn--crimson fx-lift" href="../../downloads/danger-outline.zip"
+                download="danger-outline.zip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                </svg>Download Danger Outline</a></div>
+    </main>
+    <script>
+        // Copy button: writes the code snippet to the clipboard and confirms it
+        document.querySelector('.copy').addEventListener('click', function () {
+            var button = this;
+            navigator.clipboard.writeText(document.querySelector('code').textContent).then(function () {
+                button.textContent = 'Copied';
+                // Restore the label after 1.5 seconds
+                setTimeout(function () {
+                    button.textContent = 'Copy';
+                }, 1500);
+            });
+        });
+        // Toggle buttons: flip aria-pressed on every click
+        document.addEventListener('click', function (event) {
+            var toggle = event.target.closest('[data-toggle]');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
+            }
+        });
+    </script>
+</body>
+</html>

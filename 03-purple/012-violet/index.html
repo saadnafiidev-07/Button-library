@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Violet Button | Purple Colors</title>
+    <!-- Button styles and page layout -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Standalone preview page: open it in any browser, no build step needed -->
+    <main class="page">
+        <!-- Navigation back to the gallery -->
+        <a class="back" href="../../index.html">&larr; All buttons</a>
+        <!-- Button name and category -->
+        <h1>Violet</h1>
+        <p class="cat">Purple Colors</p>
+        <!-- Live preview: enabled and disabled -->
+        <div class="stage"><button type="button" class="btn btn--violet fx-scale">Violet</button><button type="button"
+                class="btn btn--violet fx-scale" disabled>Disabled</button></div>
+        <!-- Every interaction state, forced with helper classes -->
+        <h2>States</h2>
+        <div class="states">
+            <!-- Default state -->
+            <div class="state"><button type="button"
+                    class="btn btn--violet fx-scale">Violet</button><span>Default</span></div>
+            <!-- Hover state (forced with .is-hover) -->
+            <div class="state"><button type="button"
+                    class="btn btn--violet fx-scale is-hover">Violet</button><span>Hover</span></div>
+            <!-- Active state (forced with .is-active) -->
+            <div class="state"><button type="button"
+                    class="btn btn--violet fx-scale is-active">Violet</button><span>Active</span></div>
+            <!-- Focus state (forced with .is-focus) -->
+            <div class="state"><button type="button"
+                    class="btn btn--violet fx-scale is-focus">Violet</button><span>Focus</span></div>
+            <!-- Disabled state -->
+            <div class="state"><button type="button" class="btn btn--violet fx-scale"
+                    disabled>Disabled</button><span>Disabled</span></div>
+        </div>
+        <!-- Usage, classes and color tokens -->
+        <h2>Details</h2>
+        <dl>
+            <dt>Background</dt>
+            <dd><i style="background:#7C3AED"></i>#7C3AED</dd>
+            <dt>Text</dt>
+            <dd><i style="background:#FFFFFF"></i>#FFFFFF</dd>
+            <dt>Border</dt>
+            <dd><i style="background:#7C3AED"></i>#7C3AED</dd>
+            <dt>Hover BG</dt>
+            <dd><i style="background:#6D28D9"></i>#6D28D9</dd>
+            <dt>Hover text</dt>
+            <dd><i style="background:#FFFFFF"></i>#FFFFFF</dd>
+            <dt>Active BG</dt>
+            <dd><i style="background:#5B21B6"></i>#5B21B6</dd>
+            <dt>Disabled BG</dt>
+            <dd><i style="background:#E6DDFB"></i>#E6DDFB</dd>
+        </dl>
+        <!-- Copy-ready snippet -->
+        <h2>Code</h2>
+        <div class="code"><button class="copy" type="button">Copy</button>
+            <pre><code>&lt;!-- 1. Link the stylesheet in &lt;head&gt; --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;!-- 2. Add the button where you need it --&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn btn--violet fx-scale&quot;&gt;Violet&lt;/button&gt;</code></pre>
+        </div>
+        <!-- Download this button as a ZIP -->
+        <div class="actions"><a class="btn btn--violet fx-lift" href="../../downloads/violet.zip"
+                download="violet.zip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                </svg>Download Violet</a></div>
+    </main>
+    <script>
+        // Copy button: writes the code snippet to the clipboard and confirms it
+        document.querySelector('.copy').addEventListener('click', function () {
+            var button = this;
+            navigator.clipboard.writeText(document.querySelector('code').textContent).then(function () {
+                button.textContent = 'Copied';
+                // Restore the label after 1.5 seconds
+                setTimeout(function () {
+                    button.textContent = 'Copy';
+                }, 1500);
+            });
+        });
+        // Toggle buttons: flip aria-pressed on every click
+        document.addEventListener('click', function (event) {
+            var toggle = event.target.closest('[data-toggle]');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
+            }
+        });
+    </script>
+</body>
+</html>

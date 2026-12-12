@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Item Button | Icon Buttons</title>
+    <!-- Button styles and page layout -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Standalone preview page: open it in any browser, no build step needed -->
+    <main class="page">
+        <!-- Navigation back to the gallery -->
+        <a class="back" href="../../index.html">&larr; All buttons</a>
+        <!-- Button name and category -->
+        <h1>Add Item</h1>
+        <p class="cat">Icon Buttons</p>
+        <!-- Live preview: enabled and disabled -->
+        <div class="stage"><button type="button" class="btn btn--emerald btn--icon fx-lift" aria-label="Add Item"><svg
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                </svg></button><button type="button" class="btn btn--emerald btn--icon fx-lift" disabled
+                aria-label="Add Item"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                </svg></button></div>
+        <!-- Every interaction state, forced with helper classes -->
+        <h2>States</h2>
+        <div class="states">
+            <!-- Default state -->
+            <div class="state"><button type="button" class="btn btn--emerald btn--icon fx-lift"
+                    aria-label="Add Item"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg></button><span>Default</span></div>
+            <!-- Hover state (forced with .is-hover) -->
+            <div class="state"><button type="button" class="btn btn--emerald btn--icon fx-lift is-hover"
+                    aria-label="Add Item"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg></button><span>Hover</span></div>
+            <!-- Active state (forced with .is-active) -->
+            <div class="state"><button type="button" class="btn btn--emerald btn--icon fx-lift is-active"
+                    aria-label="Add Item"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg></button><span>Active</span></div>
+            <!-- Focus state (forced with .is-focus) -->
+            <div class="state"><button type="button" class="btn btn--emerald btn--icon fx-lift is-focus"
+                    aria-label="Add Item"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg></button><span>Focus</span></div>
+            <!-- Disabled state -->
+            <div class="state"><button type="button" class="btn btn--emerald btn--icon fx-lift" disabled
+                    aria-label="Add Item"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg></button><span>Disabled</span></div>
+        </div>
+        <!-- Usage, classes and color tokens -->
+        <h2>Details</h2>
+        <dl>
+            <dt>Use for</dt>
+            <dd class="t">Add rows, tasks or list items.</dd>
+            <dt>Classes</dt>
+            <dd class="w">btn btn--emerald btn--icon fx-lift</dd>
+            <dt>Background</dt>
+            <dd><i style="background:#047857"></i>#047857</dd>
+            <dt>Hover BG</dt>
+            <dd><i style="background:#065F46"></i>#065F46</dd>
+            <dt>Active BG</dt>
+            <dd><i style="background:#064E3B"></i>#064E3B</dd>
+        </dl>
+        <!-- Copy-ready snippet -->
+        <h2>Code</h2>
+        <div class="code"><button class="copy" type="button">Copy</button>
+            <pre><code>&lt;!-- 1. Link the stylesheet in &lt;head&gt; --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;!-- 2. Add the button where you need it --&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn btn--emerald btn--icon fx-lift&quot; aria-label=&quot;Add Item&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 5v14M5 12h14&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</code></pre>
+        </div>
+        <!-- Download this button as a ZIP -->
+        <div class="actions"><a class="btn btn--emerald fx-lift" href="../../downloads/add-item.zip"
+                download="add-item.zip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                </svg>Download Add Item</a></div>
+    </main>
+    <script>
+        // Copy button: writes the code snippet to the clipboard and confirms it
+        document.querySelector('.copy').addEventListener('click', function () {
+            var button = this;
+            navigator.clipboard.writeText(document.querySelector('code').textContent).then(function () {
+                button.textContent = 'Copied';
+                // Restore the label after 1.5 seconds
+                setTimeout(function () {
+                    button.textContent = 'Copy';
+                }, 1500);
+            });
+        });
+        // Toggle buttons: flip aria-pressed on every click
+        document.addEventListener('click', function (event) {
+            var toggle = event.target.closest('[data-toggle]');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,868 @@
+/* Button Library: style.css
+   Usage: <button class="btn btn--royal-blue fx-lift">Label</button>
+   Compose: color class + optional effect (fx-*), variant, size and shape modifiers.
+   Layer order matters: tokens > base > effects > states > variants > sizes > shapes > colors */
+/* 1. Tokens: change these to restyle every button at once */
+:root {
+    --btn-font: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
+    --btn-h: 44px;
+    --btn-px: 22px;
+    --btn-fs: 14px;
+    --btn-r: 12px;
+    --btn-dtx: #6B7280;
+}
+/* 2. Base: structure shared by every button */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--btn-h);
+    padding: 0 var(--btn-px);
+    border: 1.5px solid var(--bd);
+    border-radius: var(--btn-r);
+    background: var(--bg);
+    color: var(--tx);
+    font: 700 var(--btn-fs)/1 var(--btn-font);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    max-width: 100%;
+    box-sizing: border-box;
+    transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+/* Icons inherit the text color and scale with the font size */
+.btn svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* 3. Hover effects: optional, add one class */
+/* Lift: rises 2px with a soft shadow */
+.fx-lift:hover:not(:disabled),
+.fx-lift.is-hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px -8px rgba(0, 0, 0, .4);
+}
+/* Shadow: depth only, no movement */
+.fx-shadow:hover:not(:disabled),
+.fx-shadow.is-hover:not(:disabled) {
+    box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .35);
+}
+/* Scale: grows by 3% */
+.fx-scale:hover:not(:disabled),
+.fx-scale.is-hover:not(:disabled) {
+    transform: scale(1.03);
+}
+/* 4. States: .is-hover, .is-active and .is-focus force a state for previews and docs */
+/* Hover and pressed (active) colors */
+.btn:hover:not(:disabled),
+.btn.is-hover:not(:disabled) {
+    background: var(--hbg);
+    color: var(--htx);
+    border-color: var(--hbg);
+}
+.btn:active:not(:disabled),
+.btn.is-active:not(:disabled) {
+    background: var(--abg);
+    border-color: var(--abg);
+    transform: none;
+}
+/* Keyboard focus ring */
+.btn:focus-visible,
+.btn.is-focus {
+    outline: 3px solid var(--abg);
+    outline-offset: 2px;
+}
+/* Disabled: native attribute or aria-disabled */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    background: var(--dbg);
+    border-color: var(--dbg);
+    color: var(--btn-dtx);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+/* Respect the reduced-motion preference */
+@media (prefers-reduced-motion:reduce) {
+    .btn {
+        transition: none;
+    }
+}
+/* 5. Variants */
+/* Outline: transparent fill, colored border */
+.btn--outline {
+    background: transparent;
+    color: var(--bd);
+    border-color: var(--bd);
+}
+.btn--outline:hover:not(:disabled),
+.btn--outline.is-hover:not(:disabled) {
+    background: var(--bg);
+    color: var(--tx);
+    border-color: var(--bg);
+}
+.btn--outline:active:not(:disabled),
+.btn--outline.is-active:not(:disabled) {
+    background: var(--abg);
+    color: var(--tx);
+    border-color: var(--abg);
+}
+.btn--outline:disabled {
+    background: transparent;
+    border-color: var(--dbg);
+}
+/* Soft: tinted background, colored text */
+.btn--soft {
+    background: color-mix(in srgb, var(--bg) 14%, transparent);
+    color: var(--bg);
+    border-color: transparent;
+}
+.btn--soft:hover:not(:disabled),
+.btn--soft.is-hover:not(:disabled) {
+    background: color-mix(in srgb, var(--bg) 24%, transparent);
+    color: var(--hbg);
+    border-color: transparent;
+}
+.btn--soft:active:not(:disabled),
+.btn--soft.is-active:not(:disabled) {
+    background: color-mix(in srgb, var(--bg) 34%, transparent);
+    color: var(--abg);
+    border-color: transparent;
+}
+/* Ghost: no fill until hover */
+.btn--ghost {
+    background: transparent;
+    color: var(--bg);
+    border-color: transparent;
+}
+.btn--ghost:hover:not(:disabled),
+.btn--ghost.is-hover:not(:disabled) {
+    background: color-mix(in srgb, var(--bg) 12%, transparent);
+    color: var(--hbg);
+    border-color: transparent;
+}
+.btn--ghost:active:not(:disabled),
+.btn--ghost.is-active:not(:disabled) {
+    background: color-mix(in srgb, var(--bg) 22%, transparent);
+    color: var(--abg);
+    border-color: transparent;
+}
+.btn--ghost:disabled {
+    background: transparent;
+    border-color: transparent;
+}
+/* Link: looks like inline text */
+.btn--link {
+    background: none;
+    border-color: transparent;
+    color: var(--bg);
+    min-height: 0;
+    padding: 6px 2px;
+    border-radius: 4px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.btn--link:hover:not(:disabled),
+.btn--link.is-hover:not(:disabled) {
+    background: none;
+    border-color: transparent;
+    color: var(--hbg);
+    text-decoration-thickness: 2px;
+}
+.btn--link:active:not(:disabled),
+.btn--link.is-active:not(:disabled) {
+    background: none;
+    border-color: transparent;
+    color: var(--abg);
+}
+.btn--link:disabled {
+    background: none;
+    border-color: transparent;
+}
+/* Elevated: layered shadow that grows on hover */
+.btn--elevated {
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .25), 0 6px 14px -4px rgba(16, 24, 40, .3);
+}
+.btn--elevated:hover:not(:disabled),
+.btn--elevated.is-hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(16, 24, 40, .25), 0 12px 22px -6px rgba(16, 24, 40, .38);
+}
+.btn--elevated:active:not(:disabled),
+.btn--elevated.is-active:not(:disabled) {
+    transform: none;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .3);
+}
+/* Gradient: diagonal blend from base to active color */
+.btn--gradient {
+    background: linear-gradient(135deg, var(--bg), var(--abg));
+    border-color: transparent;
+}
+.btn--gradient:hover:not(:disabled),
+.btn--gradient.is-hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--hbg), var(--abg));
+    border-color: transparent;
+    box-shadow: 0 8px 18px -8px var(--bg);
+}
+.btn--gradient:active:not(:disabled),
+.btn--gradient.is-active:not(:disabled) {
+    background: var(--abg);
+    border-color: transparent;
+    box-shadow: none;
+}
+/* Press 3D: solid edge that sinks when pressed */
+.btn--press {
+    box-shadow: 0 4px 0 var(--abg);
+}
+.btn--press:hover:not(:disabled),
+.btn--press.is-hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 var(--abg);
+}
+.btn--press:active:not(:disabled),
+.btn--press.is-active:not(:disabled) {
+    background: var(--hbg);
+    border-color: var(--hbg);
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--abg);
+}
+/* Sweep fill: color slides in from the left on hover */
+.btn--sweep {
+    background: linear-gradient(var(--bg), var(--bg)) no-repeat left center/0% 100%;
+    color: var(--bd);
+    border-color: var(--bd);
+    transition: background-size .3s ease, color .3s ease, transform .2s;
+}
+.btn--sweep:hover:not(:disabled),
+.btn--sweep.is-hover:not(:disabled) {
+    background: linear-gradient(var(--bg), var(--bg)) no-repeat left center/100% 100%;
+    color: var(--tx);
+    border-color: var(--bg);
+}
+.btn--sweep:active:not(:disabled),
+.btn--sweep.is-active:not(:disabled) {
+    background: linear-gradient(var(--abg), var(--abg)) no-repeat left center/100% 100%;
+    color: var(--tx);
+    border-color: var(--abg);
+}
+/* Glow ring: soft halo around the button */
+.btn--glow:hover:not(:disabled),
+.btn--glow.is-hover:not(:disabled) {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--bg) 28%, transparent);
+}
+.btn--glow:active:not(:disabled),
+.btn--glow.is-active:not(:disabled) {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg) 40%, transparent);
+}
+/* 6. Sizes */
+/* Extra small */
+.btn--xs {
+    --btn-h: 28px;
+    --btn-px: 10px;
+    --btn-fs: 12px;
+    --btn-r: 8px;
+}
+/* Small */
+.btn--sm {
+    --btn-h: 36px;
+    --btn-px: 16px;
+    --btn-fs: 13px;
+    --btn-r: 10px;
+}
+/* Large */
+.btn--lg {
+    --btn-h: 52px;
+    --btn-px: 28px;
+    --btn-fs: 16px;
+    --btn-r: 14px;
+}
+/* Extra large */
+.btn--xl {
+    --btn-h: 60px;
+    --btn-px: 36px;
+    --btn-fs: 18px;
+    --btn-r: 16px;
+}
+/* 7. Shapes */
+/* Pill: fully rounded ends */
+.btn--pill {
+    --btn-r: 999px;
+}
+/* Sharp: square corners */
+.btn--sharp {
+    --btn-r: 0;
+}
+/* Soft round: extra large radius */
+.btn--round {
+    --btn-r: 20px;
+}
+/* Block: fills the width of its container */
+.btn--block {
+    display: flex;
+    width: 100%;
+}
+/* Icon only: square, width equals height */
+.btn--icon {
+    width: var(--btn-h);
+    padding: 0;
+}
+/* Circle: use together with btn--icon */
+.btn--circle {
+    --btn-r: 50%;
+}
+/* Floating action button */
+.btn--fab {
+    --btn-h: 56px;
+    --btn-r: 50%;
+    width: 56px;
+    padding: 0;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .5);
+}
+.btn--fab:hover:not(:disabled),
+.btn--fab.is-hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.04);
+}
+.btn--fab:active:not(:disabled),
+.btn--fab.is-active:not(:disabled) {
+    transform: none;
+}
+/* 8. Components */
+/* Loading spinner: place a <span class="btn__spinner"> inside the button */
+.btn__spinner {
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: btn-spin .7s linear infinite;
+}
+@keyframes btn-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .btn__spinner {
+        animation-duration: 2s;
+    }
+}
+/* Busy: blocks clicks while a request is running */
+.btn--busy {
+    pointer-events: none;
+    cursor: progress;
+}
+/* Toggle: pressed state is driven by aria-pressed */
+.btn--toggle[aria-pressed="true"] {
+    background: var(--bg);
+    color: var(--tx);
+    border-color: var(--bg);
+}
+/* 9. Color themes: each class only sets the color variables */
+/* Pure Black */
+.btn--pure-black {
+    --bg: #000000;
+    --tx: #FFFFFF;
+    --bd: #000000;
+    --hbg: #262626;
+    --htx: #FFFFFF;
+    --abg: #404040;
+    --dbg: #D9D9D9;
+}
+/* Charcoal */
+.btn--charcoal {
+    --bg: #2B2B2B;
+    --tx: #FFFFFF;
+    --bd: #2B2B2B;
+    --hbg: #3D3D3D;
+    --htx: #FFFFFF;
+    --abg: #1A1A1A;
+    --dbg: #DEDEDE;
+}
+/* Slate */
+.btn--slate {
+    --bg: #546378;
+    --tx: #FFFFFF;
+    --bd: #546378;
+    --hbg: #445268;
+    --htx: #FFFFFF;
+    --abg: #334155;
+    --dbg: #E2E8F0;
+}
+/* Graphite */
+.btn--graphite {
+    --bg: #4A4A4F;
+    --tx: #FFFFFF;
+    --bd: #4A4A4F;
+    --hbg: #38383D;
+    --htx: #FFFFFF;
+    --abg: #27272A;
+    --dbg: #E4E4E7;
+}
+/* Soft Gray */
+.btn--soft-gray {
+    --bg: #E5E7EB;
+    --tx: #1F2937;
+    --bd: #D1D5DB;
+    --hbg: #D1D5DB;
+    --htx: #111827;
+    --abg: #B8BCC4;
+    --dbg: #F3F4F6;
+}
+/* Sky Blue */
+.btn--sky-blue {
+    --bg: #BAE6FD;
+    --tx: #0C4A6E;
+    --bd: #7DD3FC;
+    --hbg: #7DD3FC;
+    --htx: #082F49;
+    --abg: #38BDF8;
+    --dbg: #E0F2FE;
+}
+/* Ocean Blue */
+.btn--ocean-blue {
+    --bg: #0369A1;
+    --tx: #FFFFFF;
+    --bd: #0369A1;
+    --hbg: #075985;
+    --htx: #FFFFFF;
+    --abg: #0C4A6E;
+    --dbg: #D6E9F5;
+}
+/* Royal Blue */
+.btn--royal-blue {
+    --bg: #2563EB;
+    --tx: #FFFFFF;
+    --bd: #2563EB;
+    --hbg: #1D4ED8;
+    --htx: #FFFFFF;
+    --abg: #1E40AF;
+    --dbg: #DBE6FB;
+}
+/* Navy Blue */
+.btn--navy-blue {
+    --bg: #1E3A8A;
+    --tx: #FFFFFF;
+    --bd: #1E3A8A;
+    --hbg: #172554;
+    --htx: #FFFFFF;
+    --abg: #0F1B3D;
+    --dbg: #D5DAEA;
+}
+/* Midnight Blue */
+.btn--midnight-blue {
+    --bg: #0F172A;
+    --tx: #FFFFFF;
+    --bd: #0F172A;
+    --hbg: #1E293B;
+    --htx: #FFFFFF;
+    --abg: #020617;
+    --dbg: #DCE0E8;
+}
+/* Lavender */
+.btn--lavender {
+    --bg: #E9D5FF;
+    --tx: #581C87;
+    --bd: #D8B4FE;
+    --hbg: #D8B4FE;
+    --htx: #3B0764;
+    --abg: #C084FC;
+    --dbg: #F5EBFF;
+}
+/* Violet */
+.btn--violet {
+    --bg: #7C3AED;
+    --tx: #FFFFFF;
+    --bd: #7C3AED;
+    --hbg: #6D28D9;
+    --htx: #FFFFFF;
+    --abg: #5B21B6;
+    --dbg: #E6DDFB;
+}
+/* Purple */
+.btn--purple {
+    --bg: #9333EA;
+    --tx: #FFFFFF;
+    --bd: #9333EA;
+    --hbg: #7E22CE;
+    --htx: #FFFFFF;
+    --abg: #6B21A8;
+    --dbg: #EBDDFB;
+}
+/* Indigo */
+.btn--indigo {
+    --bg: #4F46E5;
+    --tx: #FFFFFF;
+    --bd: #4F46E5;
+    --hbg: #4338CA;
+    --htx: #FFFFFF;
+    --abg: #3730A3;
+    --dbg: #E0E0F8;
+}
+/* Deep Plum */
+.btn--deep-plum {
+    --bg: #4A154B;
+    --tx: #FFFFFF;
+    --bd: #4A154B;
+    --hbg: #3A0F3B;
+    --htx: #FFFFFF;
+    --abg: #2B0A2C;
+    --dbg: #E7DBE8;
+}
+/* Mint */
+.btn--mint {
+    --bg: #A7F3D0;
+    --tx: #064E3B;
+    --bd: #6EE7B7;
+    --hbg: #6EE7B7;
+    --htx: #022C22;
+    --abg: #34D399;
+    --dbg: #E3FAF0;
+}
+/* Sage */
+.btn--sage {
+    --bg: #9CAF88;
+    --tx: #1F2A1A;
+    --bd: #8A9E76;
+    --hbg: #8A9E76;
+    --htx: #141C11;
+    --abg: #788C65;
+    --dbg: #E8EDE3;
+}
+/* Emerald */
+.btn--emerald {
+    --bg: #047857;
+    --tx: #FFFFFF;
+    --bd: #047857;
+    --hbg: #065F46;
+    --htx: #FFFFFF;
+    --abg: #064E3B;
+    --dbg: #D5EBE2;
+}
+/* Forest Green */
+.btn--forest-green {
+    --bg: #14532D;
+    --tx: #FFFFFF;
+    --bd: #14532D;
+    --hbg: #0F3F22;
+    --htx: #FFFFFF;
+    --abg: #0A2E19;
+    --dbg: #D6E4DB;
+}
+/* Olive */
+.btn--olive {
+    --bg: #556B2F;
+    --tx: #FFFFFF;
+    --bd: #556B2F;
+    --hbg: #455822;
+    --htx: #FFFFFF;
+    --abg: #36461A;
+    --dbg: #E2E6D6;
+}
+/* Soft Red */
+.btn--soft-red {
+    --bg: #FCA5A5;
+    --tx: #7F1D1D;
+    --bd: #F87171;
+    --hbg: #F87171;
+    --htx: #450A0A;
+    --abg: #EF4444;
+    --dbg: #FDE8E8;
+}
+/* Crimson */
+.btn--crimson {
+    --bg: #DC143C;
+    --tx: #FFFFFF;
+    --bd: #DC143C;
+    --hbg: #B91031;
+    --htx: #FFFFFF;
+    --abg: #960D28;
+    --dbg: #F8D9DF;
+}
+/* Ruby */
+.btn--ruby {
+    --bg: #9B1B30;
+    --tx: #FFFFFF;
+    --bd: #9B1B30;
+    --hbg: #7F1527;
+    --htx: #FFFFFF;
+    --abg: #650F1E;
+    --dbg: #EBD5D9;
+}
+/* Burgundy */
+.btn--burgundy {
+    --bg: #6B0F1A;
+    --tx: #FFFFFF;
+    --bd: #6B0F1A;
+    --hbg: #540B14;
+    --htx: #FFFFFF;
+    --abg: #3F080F;
+    --dbg: #E4D2D4;
+}
+/* Cherry */
+.btn--cherry {
+    --bg: #FF5C77;
+    --tx: #3B0212;
+    --bd: #FF3D5E;
+    --hbg: #FF3D5E;
+    --htx: #2A010C;
+    --abg: #E8284A;
+    --dbg: #FFE1E6;
+}
+/* Peach */
+.btn--peach {
+    --bg: #FFDAB9;
+    --tx: #7C2D12;
+    --bd: #FDBA74;
+    --hbg: #FDBA74;
+    --htx: #431407;
+    --abg: #FB923C;
+    --dbg: #FFF0E3;
+}
+/* Coral */
+.btn--coral {
+    --bg: #FF7F50;
+    --tx: #3A1305;
+    --bd: #F4693A;
+    --hbg: #F4693A;
+    --htx: #2A0C03;
+    --abg: #E0562A;
+    --dbg: #FFE4DA;
+}
+/* Tangerine */
+.btn--tangerine {
+    --bg: #F28500;
+    --tx: #1F1300;
+    --bd: #D97706;
+    --hbg: #D97706;
+    --htx: #1A0F00;
+    --abg: #B45F06;
+    --dbg: #FDEBCF;
+}
+/* Burnt Orange */
+.btn--burnt-orange {
+    --bg: #C2410C;
+    --tx: #FFFFFF;
+    --bd: #C2410C;
+    --hbg: #9A3412;
+    --htx: #FFFFFF;
+    --abg: #7C2D12;
+    --dbg: #F3DFD2;
+}
+/* Rust */
+.btn--rust {
+    --bg: #8B3A1A;
+    --tx: #FFFFFF;
+    --bd: #8B3A1A;
+    --hbg: #702D13;
+    --htx: #FFFFFF;
+    --abg: #57220E;
+    --dbg: #EAD9D0;
+}
+/* Lemon */
+.btn--lemon {
+    --bg: #FEF08A;
+    --tx: #713F12;
+    --bd: #FDE047;
+    --hbg: #FDE047;
+    --htx: #422006;
+    --abg: #FACC15;
+    --dbg: #FEF9C3;
+}
+/* Sunflower */
+.btn--sunflower {
+    --bg: #FACC15;
+    --tx: #422006;
+    --bd: #EAB308;
+    --hbg: #EAB308;
+    --htx: #2E1704;
+    --abg: #CA9A04;
+    --dbg: #FBF1C0;
+}
+/* Amber */
+.btn--amber {
+    --bg: #F59E0B;
+    --tx: #1C1100;
+    --bd: #D98E04;
+    --hbg: #D98E04;
+    --htx: #140C00;
+    --abg: #B77603;
+    --dbg: #FCE9C4;
+}
+/* Golden */
+.btn--golden {
+    --bg: #D4AF37;
+    --tx: #1F1700;
+    --bd: #B8962E;
+    --hbg: #B8962E;
+    --htx: #151000;
+    --abg: #9A7D26;
+    --dbg: #F1E8CA;
+}
+/* Mustard */
+.btn--mustard {
+    --bg: #857000;
+    --tx: #FFFFFF;
+    --bd: #857000;
+    --hbg: #6F5D00;
+    --htx: #FFFFFF;
+    --abg: #5A4B00;
+    --dbg: #E9E3C8;
+}
+/* Baby Pink */
+.btn--baby-pink {
+    --bg: #FBCFE8;
+    --tx: #831843;
+    --bd: #F9A8D4;
+    --hbg: #F9A8D4;
+    --htx: #500724;
+    --abg: #F472B6;
+    --dbg: #FDE7F3;
+}
+/* Rose */
+.btn--rose {
+    --bg: #C2185B;
+    --tx: #FFFFFF;
+    --bd: #C2185B;
+    --hbg: #A3134B;
+    --htx: #FFFFFF;
+    --abg: #850F3C;
+    --dbg: #F3D9E5;
+}
+/* Dusty Rose */
+.btn--dusty-rose {
+    --bg: #D4A5A5;
+    --tx: #3A1A1A;
+    --bd: #C48A8A;
+    --hbg: #C48A8A;
+    --htx: #2A1010;
+    --abg: #B07373;
+    --dbg: #F1E3E3;
+}
+/* Hot Pink */
+.btn--hot-pink {
+    --bg: #FF3EA5;
+    --tx: #2B0016;
+    --bd: #F0268F;
+    --hbg: #F0268F;
+    --htx: #1F000F;
+    --abg: #D41579;
+    --dbg: #FFDDEE;
+}
+/* Magenta */
+.btn--magenta {
+    --bg: #A21CAF;
+    --tx: #FFFFFF;
+    --bd: #A21CAF;
+    --hbg: #86198F;
+    --htx: #FFFFFF;
+    --abg: #701A75;
+    --dbg: #F0D8F3;
+}
+/* Sand */
+.btn--sand {
+    --bg: #E6D3A3;
+    --tx: #4A3A1A;
+    --bd: #D4BD86;
+    --hbg: #D4BD86;
+    --htx: #33270F;
+    --abg: #C2A96C;
+    --dbg: #F4ECD6;
+}
+/* Beige */
+.btn--beige {
+    --bg: #F5F0E1;
+    --tx: #4B3F2A;
+    --bd: #DDD3B8;
+    --hbg: #E8DFC8;
+    --htx: #33291A;
+    --abg: #D4C8A8;
+    --dbg: #FAF7EE;
+}
+/* Terracotta */
+.btn--terracotta {
+    --bg: #B85236;
+    --tx: #FFFFFF;
+    --bd: #B85236;
+    --hbg: #9C432B;
+    --htx: #FFFFFF;
+    --abg: #7E3522;
+    --dbg: #F0DDD6;
+}
+/* Mocha */
+.btn--mocha {
+    --bg: #6F4E37;
+    --tx: #FFFFFF;
+    --bd: #6F4E37;
+    --hbg: #5A3F2C;
+    --htx: #FFFFFF;
+    --abg: #463120;
+    --dbg: #E6DCD4;
+}
+/* Chocolate */
+.btn--chocolate {
+    --bg: #3E2314;
+    --tx: #FFFFFF;
+    --bd: #3E2314;
+    --hbg: #2E1A0F;
+    --htx: #FFFFFF;
+    --abg: #1F100A;
+    --dbg: #DDD3CD;
+}
+/* Teal */
+.btn--teal {
+    --bg: #0F766E;
+    --tx: #FFFFFF;
+    --bd: #0F766E;
+    --hbg: #115E59;
+    --htx: #FFFFFF;
+    --abg: #134E4A;
+    --dbg: #D3E8E5;
+}
+/* Cyan */
+.btn--cyan {
+    --bg: #22D3EE;
+    --tx: #083344;
+    --bd: #06B6D4;
+    --hbg: #06B6D4;
+    --htx: #052A36;
+    --abg: #0891B2;
+    --dbg: #D2F6FC;
+}
+/* Turquoise */
+.btn--turquoise {
+    --bg: #40E0D0;
+    --tx: #04302B;
+    --bd: #2CC7B8;
+    --hbg: #2CC7B8;
+    --htx: #032420;
+    --abg: #1FA89B;
+    --dbg: #D8F7F3;
+}
+/* Petrol Blue */
+.btn--petrol-blue {
+    --bg: #005F73;
+    --tx: #FFFFFF;
+    --bd: #005F73;
+    --hbg: #004A5A;
+    --htx: #FFFFFF;
+    --abg: #003845;
+    --dbg: #D0E2E6;
+}
+/* Midnight Teal */
+.btn--midnight-teal {
+    --bg: #0B2E33;
+    --tx: #FFFFFF;
+    --bd: #0B2E33;
+    --hbg: #123F45;
+    --htx: #FFFFFF;
+    --abg: #061E21;
+    --dbg: #D3DDDE;
+}

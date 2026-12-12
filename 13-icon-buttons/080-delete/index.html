@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete Button | Icon Buttons</title>
+    <!-- Button styles and page layout -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Standalone preview page: open it in any browser, no build step needed -->
+    <main class="page">
+        <!-- Navigation back to the gallery -->
+        <a class="back" href="../../index.html">&larr; All buttons</a>
+        <!-- Button name and category -->
+        <h1>Delete</h1>
+        <p class="cat">Icon Buttons</p>
+        <!-- Live preview: enabled and disabled -->
+        <div class="stage"><button type="button" class="btn btn--crimson btn--outline"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                </svg>Delete</button><button type="button" class="btn btn--crimson btn--outline" disabled><svg
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                </svg>Disabled</button></div>
+        <!-- Every interaction state, forced with helper classes -->
+        <h2>States</h2>
+        <div class="states">
+            <!-- Default state -->
+            <div class="state"><button type="button" class="btn btn--crimson btn--outline"><svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                    </svg>Delete</button><span>Default</span></div>
+            <!-- Hover state (forced with .is-hover) -->
+            <div class="state"><button type="button" class="btn btn--crimson btn--outline is-hover"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                    </svg>Delete</button><span>Hover</span></div>
+            <!-- Active state (forced with .is-active) -->
+            <div class="state"><button type="button" class="btn btn--crimson btn--outline is-active"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                    </svg>Delete</button><span>Active</span></div>
+            <!-- Focus state (forced with .is-focus) -->
+            <div class="state"><button type="button" class="btn btn--crimson btn--outline is-focus"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                    </svg>Delete</button><span>Focus</span></div>
+            <!-- Disabled state -->
+            <div class="state"><button type="button" class="btn btn--crimson btn--outline" disabled><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                    </svg>Disabled</button><span>Disabled</span></div>
+        </div>
+        <!-- Usage, classes and color tokens -->
+        <h2>Details</h2>
+        <dl>
+            <dt>Use for</dt>
+            <dd class="t">Destructive action with a clear icon.</dd>
+            <dt>Classes</dt>
+            <dd class="w">btn btn--crimson btn--outline</dd>
+            <dt>Background</dt>
+            <dd><i style="background:#DC143C"></i>#DC143C</dd>
+            <dt>Hover BG</dt>
+            <dd><i style="background:#B91031"></i>#B91031</dd>
+            <dt>Active BG</dt>
+            <dd><i style="background:#960D28"></i>#960D28</dd>
+        </dl>
+        <!-- Copy-ready snippet -->
+        <h2>Code</h2>
+        <div class="code"><button class="copy" type="button">Copy</button>
+            <pre><code>&lt;!-- 1. Link the stylesheet in &lt;head&gt; --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;!-- 2. Add the button where you need it --&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn btn--crimson btn--outline&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3&quot;/&gt;&lt;/svg&gt;Delete&lt;/button&gt;</code></pre>
+        </div>
+        <!-- Download this button as a ZIP -->
+        <div class="actions"><a class="btn btn--crimson fx-lift" href="../../downloads/delete.zip"
+                download="delete.zip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                </svg>Download Delete</a></div>
+    </main>
+    <script>
+        // Copy button: writes the code snippet to the clipboard and confirms it
+        document.querySelector('.copy').addEventListener('click', function () {
+            var button = this;
+            navigator.clipboard.writeText(document.querySelector('code').textContent).then(function () {
+                button.textContent = 'Copied';
+                // Restore the label after 1.5 seconds
+                setTimeout(function () {
+                    button.textContent = 'Copy';
+                }, 1500);
+            });
+        });
+        // Toggle buttons: flip aria-pressed on every click
+        document.addEventListener('click', function (event) {
+            var toggle = event.target.closest('[data-toggle]');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
+            }
+        });
+    </script>
+</body>
+</html>

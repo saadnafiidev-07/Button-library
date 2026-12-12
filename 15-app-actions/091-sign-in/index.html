@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In Button | App & Website Actions</title>
+    <!-- Button styles and page layout -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Standalone preview page: open it in any browser, no build step needed -->
+    <main class="page">
+        <!-- Navigation back to the gallery -->
+        <a class="back" href="../../index.html">&larr; All buttons</a>
+        <!-- Button name and category -->
+        <h1>Sign In</h1>
+        <p class="cat">App & Website Actions</p>
+        <!-- Live preview: enabled and disabled -->
+        <div class="stage"><button type="button" class="btn btn--pure-black fx-lift"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" />
+                </svg>Sign in</button><button type="button" class="btn btn--pure-black fx-lift" disabled><svg
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" />
+                </svg>Disabled</button></div>
+        <!-- Every interaction state, forced with helper classes -->
+        <h2>States</h2>
+        <div class="states">
+            <!-- Default state -->
+            <div class="state"><button type="button" class="btn btn--pure-black fx-lift"><svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" />
+                    </svg>Sign in</button><span>Default</span></div>
+            <!-- Hover state (forced with .is-hover) -->
+            <div class="state"><button type="button" class="btn btn--pure-black fx-lift is-hover"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" />
+                    </svg>Sign in</button><span>Hover</span></div>
+            <!-- Active state (forced with .is-active) -->
+            <div class="state"><button type="button" class="btn btn--pure-black fx-lift is-active"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" />
+                    </svg>Sign in</button><span>Active</span></div>
+            <!-- Focus state (forced with .is-focus) -->
+            <div class="state"><button type="button" class="btn btn--pure-black fx-lift is-focus"><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" />
+                    </svg>Sign in</button><span>Focus</span></div>
+            <!-- Disabled state -->
+            <div class="state"><button type="button" class="btn btn--pure-black fx-lift" disabled><svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4" />
+                    </svg>Disabled</button><span>Disabled</span></div>
+        </div>
+        <!-- Usage, classes and color tokens -->
+        <h2>Details</h2>
+        <dl>
+            <dt>Use for</dt>
+            <dd class="t">Header and login pages.</dd>
+            <dt>Classes</dt>
+            <dd class="w">btn btn--pure-black fx-lift</dd>
+            <dt>Background</dt>
+            <dd><i style="background: #000000"></i> #000000</dd>
+            <dt>Hover BG</dt>
+            <dd><i style="background: #262626"></i> #262626</dd>
+            <dt>Active BG</dt>
+            <dd><i style="background: #404040"></i> #404040</dd>
+        </dl>
+        <!-- Copy-ready snippet -->
+        <h2>Code</h2>
+        <div class="code"><button class="copy" type="button">Copy</button>
+            <pre><code>&lt;!-- 1. Link the stylesheet in &lt;head&gt; --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;!-- 2. Add the button where you need it --&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn btn--pure-black fx-lift&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 4h5v16h-5M10 8l4 4-4 4M14 12H4&quot;/&gt;&lt;/svg&gt;Sign in&lt;/button&gt;</code></pre>
+        </div>
+        <!-- Download this button as a ZIP -->
+        <div class="actions"><a class="btn btn--pure-black fx-lift" href="../../downloads/sign-in.zip"
+                download="sign-in.zip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                </svg>Download Sign In</a></div>
+    </main>
+    <script>
+        // Copy button: writes the code snippet to the clipboard and confirms it
+        document.querySelector('.copy').addEventListener('click', function () {
+            var button = this;
+            navigator.clipboard.writeText(document.querySelector('code').textContent).then(function () {
+                button.textContent = 'Copied';
+                // Restore the label after 1.5 seconds
+                setTimeout(function () {
+                    button.textContent = 'Copy';
+                }, 1500);
+            });
+        });
+        // Toggle buttons: flip aria-pressed on every click
+        document.addEventListener('click', function (event) {
+            var toggle = event.target.closest('[data-toggle]');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
+            }
+        });
+    </script>
+</body>
+</html>

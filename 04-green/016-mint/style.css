@@ -1,0 +1,281 @@
+/* Button Library: style.css
+   Usage: <button class="btn btn--royal-blue fx-lift">Label</button>
+   Compose: color class + optional effect (fx-*), variant, size and shape modifiers.
+   Layer order matters: tokens > base > effects > states > variants > sizes > shapes > colors */
+/* 1. Tokens: change these to restyle every button at once */
+:root {
+    --btn-font: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
+    --btn-h: 44px;
+    --btn-px: 22px;
+    --btn-fs: 14px;
+    --btn-r: 12px;
+    --btn-dtx: #6B7280;
+}
+/* 2. Base: structure shared by every button */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--btn-h);
+    padding: 0 var(--btn-px);
+    border: 1.5px solid var(--bd);
+    border-radius: var(--btn-r);
+    background: var(--bg);
+    color: var(--tx);
+    font: 700 var(--btn-fs)/1 var(--btn-font);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    max-width: 100%;
+    box-sizing: border-box;
+    transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+/* Icons inherit the text color and scale with the font size */
+.btn svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* 3. Hover effects: optional, add one class */
+/* Lift: rises 2px with a soft shadow */
+.fx-lift:hover:not(:disabled),
+.fx-lift.is-hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px -8px rgba(0, 0, 0, .4);
+}
+/* Shadow: depth only, no movement */
+.fx-shadow:hover:not(:disabled),
+.fx-shadow.is-hover:not(:disabled) {
+    box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .35);
+}
+/* Scale: grows by 3% */
+.fx-scale:hover:not(:disabled),
+.fx-scale.is-hover:not(:disabled) {
+    transform: scale(1.03);
+}
+/* 4. States: .is-hover, .is-active and .is-focus force a state for previews and docs */
+/* Hover and pressed (active) colors */
+.btn:hover:not(:disabled),
+.btn.is-hover:not(:disabled) {
+    background: var(--hbg);
+    color: var(--htx);
+    border-color: var(--hbg);
+}
+.btn:active:not(:disabled),
+.btn.is-active:not(:disabled) {
+    background: var(--abg);
+    border-color: var(--abg);
+    transform: none;
+}
+/* Keyboard focus ring */
+.btn:focus-visible,
+.btn.is-focus {
+    outline: 3px solid var(--abg);
+    outline-offset: 2px;
+}
+/* Disabled: native attribute or aria-disabled */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    background: var(--dbg);
+    border-color: var(--dbg);
+    color: var(--btn-dtx);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+/* Respect the reduced-motion preference */
+@media (prefers-reduced-motion:reduce) {
+    .btn {
+        transition: none;
+    }
+}
+/* 9. Color themes: each class only sets the color variables */
+/* Mint */
+.btn--mint {
+    --bg: #A7F3D0;
+    --tx: #064E3B;
+    --bd: #6EE7B7;
+    --hbg: #6EE7B7;
+    --htx: #022C22;
+    --abg: #34D399;
+    --dbg: #E3FAF0;
+}
+/* Page tokens: dark palette, light preview stage and fonts */
+:root {
+    --page: #111317;
+    --card: #1B1D22;
+    --line: #2A2D34;
+    --ink: #F2F3F5;
+    --muted: #9AA0AA;
+    --stage: #F6F6F3;
+    --font: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
+    --mono: Consolas, Menlo, "Courier New", monospace;
+}
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+[hidden] {
+    display: none !important;
+}
+/* Page base */
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 14px/1.55 var(--font);
+    -webkit-font-smoothing: antialiased;
+}
+/* Visible keyboard focus for links and inputs */
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 2px solid #8AB4FF;
+    outline-offset: 3px;
+}
+/* Category label under each title */
+.cat {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+/* Preview stage: light panel so every button color stays readable */
+.stage {
+    background: var(--stage);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+}
+/* Details list: label on the left, value on the right */
+dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 14px;
+    align-items: center;
+    font-size: 13px;
+}
+dt {
+    color: var(--muted);
+}
+dd {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 13px var(--mono);
+}
+/* Color swatch beside each hex value */
+dd i {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    flex: none;
+}
+/* Value variants: plain text and wrapping code */
+dd.t {
+    font: 13px var(--font);
+}
+dd.w {
+    word-break: break-word;
+}
+/* Layout: narrow reading column */
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+}
+/* Back link and page title */
+.back {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+}
+.back:hover {
+    color: var(--ink);
+}
+h1 {
+    margin: 22px 0 4px;
+    font-size: 32px;
+    letter-spacing: -.02em;
+}
+/* Larger preview stage and section headings */
+.stage {
+    min-height: 140px;
+    margin-top: 20px;
+}
+h2 {
+    margin: 36px 0 14px;
+    font-size: 15px;
+}
+/* States grid: one small panel per state */
+.states {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+}
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 8px 12px;
+    background: var(--stage);
+    border-radius: 12px;
+}
+.state span {
+    color: #5A5F69;
+    font-size: 12px;
+}
+/* Code block with a floating copy button */
+.code {
+    position: relative;
+}
+pre {
+    margin: 0;
+    padding: 18px;
+    overflow: auto;
+    background: #0B0C0F;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font: 13px/1.7 var(--mono);
+    color: #D5D9E0;
+}
+.copy {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    background: #2A2D34;
+    color: var(--ink);
+    border: 0;
+    border-radius: 8px;
+    font: 12px var(--font);
+    cursor: pointer;
+}
+.copy:hover {
+    background: #3A3E47;
+}
+/* Download area and details card */
+.actions {
+    margin-top: 32px;
+}
+.page dl {
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}

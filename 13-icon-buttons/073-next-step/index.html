@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Next Step Button | Icon Buttons</title>
+    <!-- Button styles and page layout -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Standalone preview page: open it in any browser, no build step needed -->
+    <main class="page">
+        <!-- Navigation back to the gallery -->
+        <a class="back" href="../../index.html">&larr; All buttons</a>
+        <!-- Button name and category -->
+        <h1>Next Step</h1>
+        <p class="cat">Icon Buttons</p>
+        <!-- Live preview: enabled and disabled -->
+        <div class="stage"><button type="button" class="btn btn--royal-blue fx-lift">Next step<svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M5 12h14m-6-6l6 6-6 6" />
+                </svg></button><button type="button" class="btn btn--royal-blue fx-lift" disabled>Disabled<svg
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-6-6l6 6-6 6" />
+                </svg></button></div>
+        <!-- Every interaction state, forced with helper classes -->
+        <h2>States</h2>
+        <div class="states">
+            <!-- Default state -->
+            <div class="state"><button type="button" class="btn btn--royal-blue fx-lift">Next step<svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg></button><span>Default</span></div>
+            <!-- Hover state (forced with .is-hover) -->
+            <div class="state"><button type="button" class="btn btn--royal-blue fx-lift is-hover">Next step<svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg></button><span>Hover</span></div>
+            <!-- Active state (forced with .is-active) -->
+            <div class="state"><button type="button" class="btn btn--royal-blue fx-lift is-active">Next step<svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg></button><span>Active</span></div>
+            <!-- Focus state (forced with .is-focus) -->
+            <div class="state"><button type="button" class="btn btn--royal-blue fx-lift is-focus">Next step<svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg></button><span>Focus</span></div>
+            <!-- Disabled state -->
+            <div class="state"><button type="button" class="btn btn--royal-blue fx-lift" disabled>Disabled<svg
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg></button><span>Disabled</span></div>
+        </div>
+        <!-- Usage, classes and color tokens -->
+        <h2>Details</h2>
+        <dl>
+            <dt>Use for</dt>
+            <dd class="t">Wizards, onboarding and checkout.</dd>
+            <dt>Classes</dt>
+            <dd class="w">btn btn--royal-blue fx-lift</dd>
+            <dt>Background</dt>
+            <dd><i style="background:#2563EB"></i>#2563EB</dd>
+            <dt>Hover BG</dt>
+            <dd><i style="background:#1D4ED8"></i>#1D4ED8</dd>
+            <dt>Active BG</dt>
+            <dd><i style="background:#1E40AF"></i>#1E40AF</dd>
+        </dl>
+        <!-- Copy-ready snippet -->
+        <h2>Code</h2>
+        <div class="code"><button class="copy" type="button">Copy</button>
+            <pre><code>&lt;!-- 1. Link the stylesheet in &lt;head&gt; --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;!-- 2. Add the button where you need it --&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn btn--royal-blue fx-lift&quot;&gt;Next step&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14m-6-6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</code></pre>
+        </div>
+        <!-- Download this button as a ZIP -->
+        <div class="actions"><a class="btn btn--royal-blue fx-lift" href="../../downloads/next-step.zip"
+                download="next-step.zip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                </svg>Download Next Step</a></div>
+    </main>
+    <script>
+        // Copy button: writes the code snippet to the clipboard and confirms it
+        document.querySelector('.copy').addEventListener('click', function () {
+            var button = this;
+            navigator.clipboard.writeText(document.querySelector('code').textContent).then(function () {
+                button.textContent = 'Copied';
+                // Restore the label after 1.5 seconds
+                setTimeout(function () {
+                    button.textContent = 'Copy';
+                }, 1500);
+            });
+        });
+        // Toggle buttons: flip aria-pressed on every click
+        document.addEventListener('click', function (event) {
+            var toggle = event.target.closest('[data-toggle]');
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
+            }
+        });
+    </script>
+</body>
+</html>
