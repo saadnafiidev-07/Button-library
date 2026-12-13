@@ -24,11 +24,12 @@ Every color class only sets CSS variables (`--bg`, `--tx`, `--bd`, `--hbg`, `--h
 
 ## Structure
 ```
-index.html        gallery with search, cards and ZIP downloads
+index.html        gallery with search, side menu, live states and ZIP downloads
 style.css         the full library
 gallery.css       styles of the gallery page only
+fonts/            self-hosted Bricolage Grotesque and Instrument Sans (SIL OFL)
 screenshots/      preview images used in this README
-downloads/        one ZIP per button (index.html + style.css)
+downloads/        one ZIP per button (index.html + style.css) and all-buttons.zip
 <category>/<nn-name>/   standalone page for each button
 ```
 

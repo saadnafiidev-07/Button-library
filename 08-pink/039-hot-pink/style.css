@@ -107,121 +107,94 @@
     --abg: #D41579;
     --dbg: #FFDDEE;
 }
-/* Page tokens: dark palette, light preview stage and fonts */
-:root {
-    --page: #111317;
-    --card: #1B1D22;
-    --line: #2A2D34;
-    --ink: #F2F3F5;
-    --muted: #9AA0AA;
-    --stage: #F6F6F3;
-    --font: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
-    --mono: Consolas, Menlo, "Courier New", monospace;
+/* Page tokens: warm paper palette, white preview stage and self-hosted fonts */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("../../fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
 }
-/* Reset */
+@font-face {
+    font-family: "Instrument Sans";
+    src: url("../../fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+:root {
+    --paper: #ece9e1;
+    --ink: #14130f;
+    --muted: #625f57;
+    --rule: rgba(20, 19, 15, .18);
+    --accent: #2b3fff;
+    --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+    --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
 * {
     box-sizing: border-box;
 }
 [hidden] {
     display: none !important;
 }
-/* Page base */
 body {
     margin: 0;
-    background: var(--page);
+    background: var(--paper);
     color: var(--ink);
-    font: 14px/1.55 var(--font);
-    -webkit-font-smoothing: antialiased;
+    font: 15px/1.55 var(--body);
 }
-/* Visible keyboard focus for links and inputs */
 a:focus-visible,
-input:focus-visible,
-summary:focus-visible {
-    outline: 2px solid #8AB4FF;
+button:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
-/* Category label under each title */
+/* Layout: one reading column */
+.page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+}
+/* Back link, title and category */
+.back {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+.back:hover {
+    border-bottom-color: var(--ink);
+}
+h1 {
+    margin: 28px 0 4px;
+    font: 800 clamp(36px, 6vw, 56px)/1 var(--display);
+    letter-spacing: -.03em;
+}
 .cat {
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
 }
-/* Preview stage: light panel so every button color stays readable */
+/* Preview stage: white panel with a hard rule, like the gallery */
 .stage {
-    background: var(--stage);
-    border-radius: 14px;
-    padding: 20px;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     align-items: center;
     justify-content: center;
-    min-height: 96px;
-}
-/* Details list: label on the left, value on the right */
-dl {
-    margin: 0;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 8px 14px;
-    align-items: center;
-    font-size: 13px;
-}
-dt {
-    color: var(--muted);
-}
-dd {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font: 13px var(--mono);
-}
-/* Color swatch beside each hex value */
-dd i {
-    width: 14px;
-    height: 14px;
+    min-height: 160px;
+    margin-top: 24px;
+    padding: 32px 24px;
+    border: 1px solid var(--rule);
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, .2);
-    flex: none;
+    background: #fff;
 }
-/* Value variants: plain text and wrapping code */
-dd.t {
-    font: 13px var(--font);
-}
-dd.w {
-    word-break: break-word;
-}
-/* Layout: narrow reading column */
-.page {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 32px 20px 72px;
-}
-/* Back link and page title */
-.back {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-}
-.back:hover {
-    color: var(--ink);
-}
-h1 {
-    margin: 22px 0 4px;
-    font-size: 32px;
+/* Section headings with a heavy top rule */
+h2 {
+    margin: 44px 0 16px;
+    padding-top: 12px;
+    border-top: 3px solid var(--ink);
+    font: 800 24px/1.1 var(--display);
     letter-spacing: -.02em;
 }
-/* Larger preview stage and section headings */
-.stage {
-    min-height: 140px;
-    margin-top: 20px;
-}
-h2 {
-    margin: 36px 0 14px;
-    font-size: 15px;
-}
-/* States grid: one small panel per state */
+/* States: one white tile per state */
 .states {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -232,13 +205,54 @@ h2 {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    padding: 18px 8px 12px;
-    background: var(--stage);
-    border-radius: 12px;
+    padding: 20px 8px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: #fff;
 }
 .state span {
-    color: #5A5F69;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+/* Details list: label on the left, swatch and value on the right */
+.page dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0;
+    margin: 0;
+    font-size: 14px;
+}
+dt,
+dd {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+}
+dt {
+    padding-right: 28px;
+    color: var(--muted);
+}
+dd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font: 13px var(--mono);
+}
+dd i {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+}
+dd.t {
+    font: 14px var(--body);
+}
+dd.w {
+    word-break: break-word;
 }
 /* Code block with a floating copy button */
 .code {
@@ -248,34 +262,28 @@ pre {
     margin: 0;
     padding: 18px;
     overflow: auto;
-    background: #0B0C0F;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 4px;
+    background: var(--ink);
+    color: #d9d6cc;
     font: 13px/1.7 var(--mono);
-    color: #D5D9E0;
 }
 .copy {
     position: absolute;
     top: 10px;
     right: 10px;
-    padding: 6px 12px;
-    background: #2A2D34;
-    color: var(--ink);
-    border: 0;
-    border-radius: 8px;
-    font: 12px var(--font);
+    padding: 5px 12px;
+    border: 1px solid #3a382f;
+    border-radius: 3px;
+    background: #24231d;
+    color: #ece9e1;
+    font: 600 12px var(--body);
     cursor: pointer;
 }
 .copy:hover {
-    background: #3A3E47;
+    background: var(--accent);
+    border-color: var(--accent);
 }
-/* Download area and details card */
+/* Download area */
 .actions {
-    margin-top: 32px;
-}
-.page dl {
-    padding: 18px 20px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
+    margin-top: 36px;
 }
